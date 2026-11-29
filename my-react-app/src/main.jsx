@@ -5,7 +5,7 @@ function Car() {
     alert('Hello World');
   };
   return (
-    <button onClick={myfunc}>Click me</button>
+    <button onClick={myfunc} disabled={true}>Click me</button>
   );
 }
 
