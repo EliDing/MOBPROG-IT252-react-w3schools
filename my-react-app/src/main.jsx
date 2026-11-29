@@ -18,7 +18,3 @@ function Garage() {
 createRoot(document.getElementById('root')).render(
   <Garage />
 );
-
-createRoot(document.getElementById('root')).render(
-  <Car />
-);
