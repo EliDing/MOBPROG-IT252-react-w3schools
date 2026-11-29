@@ -1,8 +1,9 @@
 import { createRoot } from 'react-dom/client'
 
 function Car() {
+  const x = "myclass";
   return (
-    <h1 className="myclass">Hello World</h1>
+    <h1 className={x}>Hello World</h1>
   );
 }
 
