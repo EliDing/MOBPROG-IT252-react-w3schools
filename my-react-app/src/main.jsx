@@ -13,5 +13,5 @@ function Fruit() {
 }
 
 createRoot(document.getElementById('root')).render(
-  <Car />
+  <Fruit />
 );
