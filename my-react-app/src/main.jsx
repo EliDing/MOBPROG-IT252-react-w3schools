@@ -6,9 +6,6 @@ class Header extends React.Component {
     super(props);
     this.state = {favoritecolor: "red"};
   }
-  shouldComponentUpdate() {
-    return false;
-  }
   changeColor = () => {
     this.setState({favoritecolor: "blue"});
   }
