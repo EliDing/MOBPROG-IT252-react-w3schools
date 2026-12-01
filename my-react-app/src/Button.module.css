@@ -6,11 +6,13 @@
 }
 
 .primary {
+  composes: mybutton;
   background-color: #007bff;
   color: white;
 }
 
 .secondary {
+  composes: mybutton;
   background-color: #6c757d;
   color: white;
 }
