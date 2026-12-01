@@ -1,17 +1,12 @@
-import { createRoot } from 'react-dom/client'
-
-function MyCars() {
-  const cars = ['Ford', 'BMW', 'Audi'];
+function Goal(props) {
+  const isGoal = props.isGoal;
   return (
     <>
-      <h1>My Cars:</h1>
-      <ul>
-        {cars.map((car) => <li>I am a { car }</li>)}
-      </ul>
+      { isGoal ? <MadeGoal/> : <MissedGoal/> }
     </>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <MyCars />
+  <Goal isGoal={false} />
 );
