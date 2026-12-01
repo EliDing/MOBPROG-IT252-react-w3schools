@@ -1,12 +1,12 @@
 import { createRoot } from 'react-dom/client';
 import { Suspense } from 'react';
-import MyFruits from './Fruits';
+import Cars from './Cars';
 
 function App() {
   return (
     <div>
       <Suspense fallback={<div>Loading...</div>}>
-        <MyFruits />
+        <Cars />
       </Suspense>
     </div>
   );
