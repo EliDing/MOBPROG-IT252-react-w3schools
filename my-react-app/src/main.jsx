@@ -1,8 +1,8 @@
 import { createRoot } from 'react-dom/client'
 
-function Car(props) {
+function Car(myobj) {
   return (
-    <h2>I am a {props.brand}!</h2>
+    <h2>I am a {myobj.brand}!</h2>
   );
 }
 
