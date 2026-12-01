@@ -1,21 +1,26 @@
 import { createRoot } from 'react-dom/client';
-import { forwardRef, useRef } from 'react';
 
-const MyInput = forwardRef((props, ref) => (
-  <input ref={ref} {...props} />
-));
+function withBorder(WrappedComponent) {
+  return function NewComponent(props) {
+    return (
+      <div style={{ border: '2px solid blue', padding: '10px' }}>
+        <WrappedComponent {...props} />
+      </div>
+    );
+  };
+}
+
+function Greeting({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+
+const GreetingWithBorder = withBorder(Greeting);
 
 function App() {
-  const inputRef = useRef();
-
-  const focusInput = () => {
-    inputRef.current.focus();
-  };
-
   return (
     <div>
-      <MyInput ref={inputRef} placeholder="Type here..." />
-      <button onClick={focusInput}>Focus Input</button>
+      <Greeting name="John" />
+      <GreetingWithBorder name="Jane" />
     </div>
   );
 }
