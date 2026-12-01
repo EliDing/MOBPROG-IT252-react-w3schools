@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { Suspense } from 'react';
-import Cars from './Cars';
+import { Suspense, lazy } from 'react';
+
+const Cars = lazy(() => import('./Cars'));
 
 function App() {
   return (
