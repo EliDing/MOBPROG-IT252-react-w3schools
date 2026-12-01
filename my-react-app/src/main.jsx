@@ -1,20 +1,39 @@
-import { useState, useEffect } from 'react';
+import { useState, createContext, useContext } from 'react';
 import { createRoot } from 'react-dom/client';
 
-function Timer() {
-  const [count, setCount] = useState(0);
+const UserContext = createContext();
 
-  useEffect(() => {
-    let timer = setTimeout(() => {
-      setCount((count) => count + 1);
-    }, 1000);
+function Component1() {
+  const [user, setUser] = useState("Linus");
 
-    return () => clearTimeout(timer)
-  }, []);
+  return (
+    <UserContext.Provider value={user}>
+      <h1>{`Hello ${user}!`}</h1>
+      <Component2 />
+    </UserContext.Provider>
+  );
+}
 
-  return <h1>I've rendered {count} times!</h1>;
+function Component2() {
+  return (
+    <>
+      <h1>Component 2</h1>
+      <Component3 />
+    </>
+  );
+}
+
+function Component3() {
+  const user = useContext(UserContext);
+
+  return (
+    <>
+      <h1>Component 3</h1>
+      <h2>{`Hello ${user} again!`}</h2>
+    </>
+  );
 }
 
 createRoot(document.getElementById('root')).render(
-  <Timer />
+  <Component1 />
 );
