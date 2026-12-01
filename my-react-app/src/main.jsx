@@ -1,21 +1,15 @@
 import { createRoot } from 'react-dom/client';
-import styles from './Button.module.css';
+import './MyStylesheet.css';
 
-function App() {
+const Header = () => {
   return (
-    <div>
-      <button className={`${styles.mybutton} ${styles.primary}`}>
-        My Primary Button
-      </button>
-      <br/>
-      <br/>
-      <button className={`${styles.mybutton} ${styles.secondary}`}>
-        My Secondary Button
-      </button>
-    </div>
+    <>
+      <h1>Hello Style!</h1>
+      <p>Add a little style!.</p>
+    </>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <App />
+  <Header />
 );
