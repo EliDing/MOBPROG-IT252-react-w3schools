@@ -2,13 +2,16 @@ import React from 'react';
  
 const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => { 
   // CSS-in-JS Object 
-  const cardStyle = { 
-    border: '1px solid #ddd', 
-    borderRadius: '8px', 
-    padding: '1.2rem', 
-    backgroundColor: isCompleted ? '#ffffff' : '#fff8e7', // Ternary Operator 
-    boxShadow: '0 2px 5px rgba(0,0,0,0.1)' 
-  }; 
+const cardStyle = {
+    border: '1px solid #333',
+    borderLeft: isCompleted ? '3px solid #8b0000' : '3px dashed #ff3333',
+    borderRadius: '4px',
+    padding: '1.5rem',
+    backgroundColor: '#111111',
+    color: '#e0e0e0',
+    boxShadow: '0 4px 15px rgba(0, 0, 0, 0.6)',
+    transition: 'all 0.3s ease'
+  };
  
   // JSX If Statement (handled via variable before return) 
   let statusBadge; 
