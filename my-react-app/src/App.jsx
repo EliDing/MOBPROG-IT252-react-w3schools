@@ -31,7 +31,7 @@ const PortfolioContent = () => {
       title: "USERDES Prototype Rebuild in ReactJS",
       course: "WEBPROG",
       techStack: ["React", "Vite", "Tailwind CSS"],
-      isCompleted: true,
+      isCompleted: false,
       description: "Transformed a static USERDES UI prototype into a modular, interactive React web application using Tailwind CSS, reusable props, dynamic lists, and state hooks."
     },
     {
