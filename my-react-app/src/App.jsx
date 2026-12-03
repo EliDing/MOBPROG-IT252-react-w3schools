@@ -23,9 +23,31 @@ const PortfolioContent = () => {
  
   // Sample APC 2nd Year Projects 
   const projects = [ 
-    { id: 1, title: "APC Shuttle Tracker", course: "MOBPROG", techStack: ["React Native", "Firebase"], isCompleted: true }, 
-    { id: 2, title: "Makati Cafeteria Queue App", course: "WEBPROG", techStack: ["React", "Node.js"], isCompleted: false }, 
-    { id: 3, title: "SoCIT Org Portal", course: "SYSARCH", techStack: ["React", "Sass"], isCompleted: true } 
+    { 
+     id: 1, 
+     title: "Black Clover Archive", 
+     course: "USERDES", 
+     techStack: ["Html", "CSS", "JavaScript"], 
+     description: "An interactive fan archive about the anime Black Clover",
+     isCompleted: true 
+    }, 
+   
+    { 
+     id: 2, 
+     title: "USERDES Project in ReactJS", 
+     course: "WEBPROG", 
+     techStack: ["React", "Node.js"], 
+     description: "Rebuilding the USERDES Project in ReactJS",
+     isCompleted: false
+    }, 
+   
+    { 
+     id: 3, 
+     title: "Personal Developer Portfolio", 
+     course: "MOBPROG", 
+     techStack: ["React", "Sass", "CSS Modules"], 
+     description: A ,
+     isCompleted: true } 
   ]; 
  
   // useEffect Hook (Updates document title) 
