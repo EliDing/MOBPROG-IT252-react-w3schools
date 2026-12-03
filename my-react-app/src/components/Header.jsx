@@ -10,7 +10,7 @@ const Header = () => {
     <header className={styles.navbar}>
       <h2 className={styles.brand}>Elijah Adrian Dinglasan</h2>
       <nav className={styles.navLinks}>
-        <Link to="/" className={styles.navlLink}>Home</Link>
+        <Link to="/" className={styles.navLink}>Home</Link>
         <Link to="/projects" className={styles.navLink}>Projects</Link>
         <Link to="/contact" className={styles.navLink}>Contact</Link>
         <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
