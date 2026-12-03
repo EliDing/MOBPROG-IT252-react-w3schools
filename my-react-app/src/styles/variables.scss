@@ -8,11 +8,12 @@ $mobile-breakpoint: 768px;
 
 .banner {
   background-color: $surface-dark;
-  color: #ffffff;
-  font-family: $font-heading;
-  letter-spacing: 2px;
+  color: #0e0e0e;
+  font-family: $font-body;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
   border-bottom: 2px solid $accent-red;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   text-align: center;
 }
