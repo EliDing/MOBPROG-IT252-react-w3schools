@@ -1,13 +1,18 @@
-$grimoire-dark: #141417;
-$anti-magic-red: #b31b1b;
-$clover-gold: #e5b842;
+$bg-dark: #0a0a0a;
+$surface-dark: #111111;
+$accent-red: #8b0000;
+$accent-hover: #ff3333;
+$font-heading: 'Cinzel Decorative', serif;
+$font-body: 'Montserrat', sans-serif;
 $mobile-breakpoint: 768px;
 
 .banner {
-  background-color: $grimoire-dark;
-  color: $clover-gold;
-  border-bottom: 3px solid $anti-magic-red;
+  background-color: $surface-dark;
+  color: #ffffff;
+  font-family: $font-heading;
+  letter-spacing: 2px;
+  border-bottom: 2px solid $accent-red;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
   padding: 1rem;
   text-align: center;
-  font-weight: 600;
 }
