@@ -1,1 +1,22 @@
+import React. { useContext } from 'react';
+import { link } from 'react-router-dom';
+import { ThemeContext } from '../context/ThemeContext';
+import styles from './Header.module.css';
 
+const Header = () => {
+  const { state, dispatch } = useContext(ThemeContext);
+
+  return (
+    <header className={styles.navbar}>
+      <h2 className={styles.brand}>Elijah Adrian Dinglasan</h2>
+      <nav className={styles.navLinks}>
+        <Link to="/" className={styles.navlLink}>Home</Link>
+        <Link to="/projects" className={styles.navlLink}>Projects</Link>
+        <Link to="/contact" className={styles.navlLink}>Contact</Link>
+        <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
+          {state.darkMode ? '🌑 Obsidian' : '🩸 Crimson'}
+        </button>
+      </nav>
+    </header>
+  );
+};
