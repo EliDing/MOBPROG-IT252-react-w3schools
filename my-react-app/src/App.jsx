@@ -52,8 +52,8 @@ const PortfolioContent = () => {
  
   return ( 
     <div style={{  
-      backgroundColor: state.darkMode ? '#121212' : '#f9f9f9',  
-      color: state.darkMode ? '#ffffff' : '#121212', 
+      backgroundColor: state.darkMode ? '#151515' : '#0a0a0a',  
+      color: '#e0e0e0',
       minHeight: '100vh'  
     }}> 
       <LegacyBadge /> 
