@@ -1,10 +1,13 @@
-$apc-blue: #003366; 
-$apc-gold: #f2a900; 
-$mobile-breakpoint: 768px; 
- 
-.apc-banner { 
-  background-color: $apc-blue; 
-  color: $apc-gold; 
-  padding: 1rem; 
-  text-align: center; 
+$grimoire-dark: #141417;
+$anti-magic-red: #b31b1b;
+$clover-gold: #e5b842;
+$mobile-breakpoint: 768px;
+
+.banner {
+  background-color: $grimoire-dark;
+  color: $clover-gold;
+  border-bottom: 3px solid $anti-magic-red;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
 }
