@@ -24,7 +24,7 @@ const Home = () => {
         Developer Grimoire • BSIT 2nd Year
       </p>
 
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '1.1rem', lineHeight: '1.25' }}>
+      <h1 style={{ color: 'var(--text-primary)', fontSize: '2.5rem', marginBottom: '1.1rem', lineHeight: '1.25' }}>
         Surpass Your Limits
       </h1>
 
