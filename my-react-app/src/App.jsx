@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import Header from './components/Header';
 import LegacyBadge from './components/LegacyBadge';
@@ -24,6 +24,7 @@ const PortfolioContent = () => {
       course: "WEBPROG",
       techStack: ["HTML", "CSS", "JavaScript"],
       isCompleted: true,
+      repoUrl: "https://github.com/EliDing",
       description: "An interactive fan archive featuring Magic Knight squad rosters, character stat modals, story arc timelines, and a live keyword search engine."
     },
     {
@@ -31,8 +32,9 @@ const PortfolioContent = () => {
       title: "USERDES Prototype Rebuild in ReactJS",
       course: "WEBPROG",
       techStack: ["React", "Vite", "Tailwind CSS"],
-      isCompleted: false,
-      description: "Transformed a static USERDES UI prototype into a modular, interactive React web application using Tailwind CSS, reusable props, dynamic lists, and state hooks."
+      isCompleted: true,
+      repoUrl: "https://github.com/EliDing",
+      description: "Transformed a static USERDES UI prototype into a modular, component-based React web application using Tailwind CSS, props, dynamic lists, and state hooks."
     },
     {
       id: 3,
@@ -40,19 +42,24 @@ const PortfolioContent = () => {
       course: "MOBPROG",
       techStack: ["React", "React Router", "Sass", "CSS Modules"],
       isCompleted: true,
-      description: "A multi-page responsive portfolio featuring React Router navigation, Context API theme switching, React Portals, Higher-Order Components, and a custom Black Clover theme."
+      repoUrl: "https://github.com/EliDing/MOBPROG-IT252-react-w3schools",
+      description: "A multi-page responsive portfolio featuring React Router navigation, Light/Dark gradient themes, React Portals, Higher-Order Components, and a custom Black Clover design."
     }
   ];
 
   useEffect(() => {
     document.title = state.darkMode
-      ? "Elijah Dinglasan | Grimoire (Obsidian)"
-      : "Elijah Dinglasan | Grimoire (Crimson)";
+      ? "Elijah Dinglasan | Grimoire (Dark)"
+      : "Elijah Dinglasan | Grimoire (Light)";
   }, [state.darkMode]);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter(p => filter === 'ALL' ? true : p.isCompleted);
+    return projects.filter(p => (filter === 'ALL' ? true : p.isCompleted));
   }, [filter]);
+
+  const completedCount = useMemo(() => {
+    return projects.filter(p => p.isCompleted).length;
+  }, []);
 
   const handleSelectProject = useCallback((project) => {
     setSelectedProject(project);
@@ -65,12 +72,7 @@ const PortfolioContent = () => {
   };
 
   return (
-    <div style={{
-      backgroundColor: state.darkMode ? '#140c0c' : '#0a0a0a',
-      color: '#e0e0e0',
-      minHeight: '100vh',
-      transition: 'background-color 0.3s ease'
-    }}>
+    <div className="app-wrapper" data-theme={state.darkMode ? 'dark' : 'light'}>
       <LegacyBadge />
       <Header />
 
@@ -81,6 +83,9 @@ const PortfolioContent = () => {
             path="/projects"
             element={
               <Projects
+                allCount={projects.length}
+                completedCount={completedCount}
+                filter={filter}
                 filteredProjects={filteredProjects}
                 handleFilterChange={handleFilterChange}
                 isPending={isPending}
@@ -98,6 +103,28 @@ const PortfolioContent = () => {
           />
         </Routes>
       </main>
+
+      <footer style={{
+        textAlign: 'center',
+        padding: '1.75rem 1rem',
+        borderTop: '1px solid var(--border-color)',
+        background: 'var(--surface-bg)',
+        color: 'var(--text-secondary)',
+        fontSize: '0.88rem'
+      }}>
+        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+          <Link to="/" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Home</Link>
+          <Link to="/projects" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Projects</Link>
+          <Link to="/contact" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Contact</Link>
+          <a href="https://github.com/EliDing" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-glow)', textDecoration: 'none' }}>
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/elijah-adrian-dinglasan-a16434378/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-glow)', textDecoration: 'none' }}>
+            LinkedIn ↗
+          </a>
+        </div>
+        <p>© 2026 Elijah Adrian Dinglasan • Asia Pacific College</p>
+      </footer>
 
       <Modal
         isOpen={!!selectedProject}
